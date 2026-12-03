@@ -1,0 +1,6 @@
+/bin/
+/.env
+/.idea/
+/.vscode/
+*.log
+.DS_Store

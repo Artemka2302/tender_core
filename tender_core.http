@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:8081
+@limit = 1
+@dateFrom = 2026-11-01T00:00:00+03:00
+@dateTo = 2026-12-31T23:59:59+03:00
+@purchaseId = IS93257015
+
+### Проверить Go API
+GET {{baseUrl}}/health/ready
+Accept: application/json
+
+### Найти первые N тендеров по фанере и полностью обработать
+# Измените @limit сверху. Допустимо от 1 до 10.
+# Запрос ждёт скачивания и распознавания документов, поэтому может выполняться долго.
+POST {{baseUrl}}/v1/tenders/search-and-extract
+Content-Type: application/json
+Accept: application/json
+
+{
+  "limit": {{limit}},
+  "filters": {
+    "Text": [
+      "фанера"
+    ],
+    "DateTimeFrom": "{{dateFrom}}",
+    "DateTimeTo": "{{dateTo}}",
+    "PurchaseStatuses": [
+      1
+    ],
+    "Attachments": true,
+    "AllowForeignCurrency": false,
+    "PageNumber": 1
+  }
+}
+
+### Только поиск в Контур.Закупках, без обработки документов
+POST {{baseUrl}}/v1/tenders/search
+Content-Type: application/json
+Accept: application/json
+
+{
+  "Text": [
+    "фанера"
+  ],
+  "DateTimeFrom": "{{dateFrom}}",
+  "DateTimeTo": "{{dateTo}}",
+  "Attachments": true,
+  "PageNumber": 1
+}
+
+### Получить полную карточку одной закупки
+GET {{baseUrl}}/v1/tenders/{{purchaseId}}
+Accept: application/json
+
+### Полностью обработать одну закупку по ID
+POST {{baseUrl}}/v1/tenders/{{purchaseId}}/extract
+Accept: application/json
+
+### Проверить extractor на уже готовом тексте
+POST {{baseUrl}}/v1/extractions
+Content-Type: application/json
+Accept: application/json
+
+{
+  "tender_id": "local-test",
+  "text": "Начальная максимальная цена контракта: 142 875 рублей\nФанера ФСФ 2440х1220х15 мм — 25 листов, цена за единицу 2635 рублей.\nМесто поставки: г. Саратов, ул. Рабочая, д. 116"
+}

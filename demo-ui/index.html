@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Демонстрационный интерфейс обработки тендеров" />
+    <title>Tender Core — демонстрация</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Tender Core">
+        <span class="brand-mark">TC</span>
+        <span>
+          <strong>Tender Core</strong>
+          <small>разбор закупок и документации</small>
+        </span>
+      </a>
+      <div class="service-state" id="serviceState">
+        <span class="state-dot"></span>
+        <span>Проверяем сервис</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Демонстрационный контур</p>
+          <h1>Из тендера — в понятную структуру</h1>
+          <p class="hero-description">
+            Сервис получает карточку закупки, выбирает нужные документы, разбирает их и объединяет
+            состав лотов, цены, характеристики и условия поставки в один JSON.
+          </p>
+        </div>
+        <div class="pipeline" aria-label="Этапы обработки">
+          <span>Контур.Закупки</span>
+          <i></i>
+          <span>Документы</span>
+          <i></i>
+          <span>Структурированный результат</span>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-labelledby="searchTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Новый запуск</p>
+            <h2 id="searchTitle">Найти и обработать закупки</h2>
+          </div>
+          <span class="hint">Результат приходит из реального API</span>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <label class="field field-wide">
+            <span>Что ищем</span>
+            <input id="query" name="query" type="text" value="фанера" placeholder="Например: фанера" required />
+          </label>
+          <label class="field field-small">
+            <span>Тендеров</span>
+            <select id="limit" name="limit">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="5">5</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Публикация с</span>
+            <input id="dateFrom" name="dateFrom" type="date" />
+          </label>
+          <label class="field">
+            <span>Публикация по</span>
+            <input id="dateTo" name="dateTo" type="date" />
+          </label>
+          <button class="primary-button" id="searchButton" type="submit">
+            <span>Запустить обработку</span>
+          </button>
+        </form>
+
+        <div class="quick-row">
+          <span>Быстрый показ:</span>
+          <button class="text-button" type="button" data-query="фанера">Поиск по фанере</button>
+          <button class="text-button" type="button" data-purchase-id="КП000010110">Закупка КНС</button>
+          <div class="id-search">
+            <input id="purchaseId" type="text" placeholder="Или введите ID закупки" aria-label="ID закупки" />
+            <button id="openById" type="button">Открыть по ID</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="progress-panel is-hidden" id="progressPanel" aria-live="polite">
+        <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <strong id="progressTitle">Получаем карточки закупок</strong>
+          <p id="progressText">Это может занять несколько минут: сервис скачивает и разбирает документы.</p>
+        </div>
+        <button id="cancelButton" class="cancel-button" type="button">Остановить</button>
+      </section>
+
+      <section class="error-panel is-hidden" id="errorPanel" role="alert">
+        <strong>Не удалось получить результат</strong>
+        <p id="errorText"></p>
+      </section>
+
+      <section class="result-section is-hidden" id="resultSection">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">Результат обработки</p>
+            <h2>Что удалось извлечь</h2>
+          </div>
+          <div class="result-actions">
+            <button id="downloadJson" class="secondary-button" type="button">Скачать JSON</button>
+            <button id="newSearch" class="secondary-button" type="button">Новый поиск</button>
+          </div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="results" id="results"></div>
+        <details class="json-panel">
+          <summary>Показать исходный JSON</summary>
+          <pre id="rawJson"></pre>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span>Tender Core</span>
+      <span>Демонстрационный интерфейс · данные не сохраняются в браузере</span>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
